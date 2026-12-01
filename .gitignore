@@ -12,3 +12,6 @@ __pycache__/
 *.pyc
 .venv/
 REAMDE
+
+# Personal notes
+artifact1/README

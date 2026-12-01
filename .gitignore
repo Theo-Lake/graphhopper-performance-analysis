@@ -1,0 +1,14 @@
+# GraphHopper source (cloned separately, see README)
+graphhopper/
+
+# Large / generated files (see README for how to get them)
+data/
+graph-cache*/
+tools/
+logs/
+
+# Misc
+__pycache__/
+*.pyc
+.venv/
+REAMDE

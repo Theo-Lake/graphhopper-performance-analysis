@@ -1,8 +1,8 @@
-import http, { url } from 'k6/http';
+import http from 'k6/http';
 import { SharedArray } from 'k6/data';
 import { check } from 'k6';
 
-const URL = "http://172.23.9.254:8989"
+const URL = "http://localhost:8989"
 
 const pairs = new SharedArray('pairs', function () {
   return JSON.parse(open('./pairs.json'));
@@ -11,10 +11,10 @@ const pairs = new SharedArray('pairs', function () {
 export default () => {
     // Getting the random pair
     const n = Math.floor(Math.random() * pairs.length);
-    const {from,to} = pairs[n];
+    const [from,to] = pairs[n];
 
     // get third point
-    const c = pairs[(n + 1) % pairs.length].from;
+    const c = pairs[(n + 1) % pairs.length][0];
 
     const car = http.get(`${URL}/route?point=${from}&point=${to}&profile=car`,
         {tags: {name: 'car'}});

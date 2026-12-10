@@ -1,4 +1,3 @@
-import http from 'k6/http'
 import workload from './workload.js'
 
 
@@ -19,12 +18,15 @@ export const options = {
             executor: 'ramping-arrival-rate',
             preAllocatedVUs: 50,
             maxVUs: 200,
-            stages: stages
+            stages: stages,
         }
+    },
+            thresholds: {
+                http_req_duration: ['p(95)<500'],
+                http_req_failed: ['rate<0.01'],
+                dropped_iterations: ['count==0'],
     }
 }
-
-const data = new sharedArray();
 
 export default workload;
 

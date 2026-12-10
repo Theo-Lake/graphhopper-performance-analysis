@@ -5,7 +5,7 @@ import requests
 import random
 
 PAIRS = Path("pairs.json")
-URL = "http://172.23.9.254:8989"
+URL = "http://localhost:8989"
 
 def euclidean(a,b): 
     return math.dist(a,b)

@@ -1,0 +1,68 @@
+===Metadata===
+CPU= M5 Apple Silicon
+OS=macOS 27.2.1
+JDK=25.0.5.1
+===Car===
+Baseline:
+Mean=1.8823
+StdDev=0.1322
+n=10
+v1:
+Mean=7.8284
+StdDev=0.1442
+tCrit=2.8809
+test=Welch's t-test (two-sided)
+tValue=96.1118
+isChange=true
+effectSize=42.9825
+n=10
+v2:
+Mean=1.9003
+StdDev=0.0895
+tCrit=2.9252
+test=Welch's t-test (two-sided)
+tValue=0.3559
+isChange=false
+effectSize=0.1592
+n=10
+v3:
+Mean=1.8855
+StdDev=0.1043
+tCrit=2.8966
+test=Welch's t-test (two-sided)
+tValue=0.0591
+isChange=false
+effectSize=0.0264
+n=10
+===Bike===
+Baseline:
+Mean=66.9682
+StdDev=1.9390
+n=10
+v1:
+Mean=65.9118
+StdDev=1.1395
+tCrit=2.9596
+test=Welch's t-test (two-sided)
+tValue=-1.4853
+isChange=false
+effectSize=-0.6643
+n=10
+v2:
+Mean=67.0223
+StdDev=1.1624
+tCrit=2.9544
+test=Welch's t-test (two-sided)
+tValue=0.0756
+isChange=false
+effectSize=0.0338
+n=10
+v3:
+Mean=67.2830
+StdDev=1.2703
+tCrit=2.9327
+test=Welch's t-test (two-sided)
+tValue=0.4294
+isChange=false
+effectSize=0.1920
+n=10

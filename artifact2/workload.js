@@ -1,0 +1,30 @@
+import http from 'k6/http';
+import exec from 'k6/execution';
+import { SharedArray } from 'k6/data';
+import { check } from 'k6';
+
+const URL = "http://localhost:8989"
+
+const pairs = new SharedArray('pairs', function () {
+  return JSON.parse(open('./pairs.json'));
+});
+
+export default () => {
+    const n = exec.scenario.iterationInTest % pairs.length;
+    const [from,to] = pairs[n];
+
+    const c = pairs[(n + 1) % pairs.length][0];
+
+    const car = http.get(`${URL}/route?point=${from}&point=${to}&profile=car`,
+        {tags: {name: 'car'}});
+
+    const bike = http.get(`${URL}/route?point=${from}&point=${to}&profile=bike`,
+        {tags: {name: 'bike'}});
+    
+    const bikeVia = http.get(`${URL}/route?point=${from}&point=${c}&point=${to}&profile=bike`,
+        {tags: {name: 'bike_via'}});
+
+    check(car, {'car status is 200': (r) => r.status == 200});
+    check(bike, {'bike status is 200': (r) => r.status == 200});
+    check(bikeVia, {'bikeVia status is 200': (r) => r.status == 200});
+}

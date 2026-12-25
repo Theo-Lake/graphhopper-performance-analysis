@@ -1,0 +1,51 @@
+Artifact 2 compares three modified GraphHopper builds with the baseline, to find out which of them has a performance regression.
+
+Workload:
+
+It is the same load test as Artifact 1, with one change:
+workload.js no longer picks a random pair. It goes through the pairs in order, so every version gets the same requests in the same order.
+
+Running the experiment (run_all.sh):
+
+- Each version gets its own graph cache (graph-cache-baseline, graph-cache-1, ...), so no version reuses a graph built by another one. Each cache is built the first time the script runs.
+- For every run it starts the server for one version, waits for /health, runs the load test, saves the result as results/<version>_run<n>.csv, then stops the server.
+- The versions take turns (baseline, 1, 2, 3, then baseline again ...), so slow changes on the machine (heat, background tasks) affect all versions the same way.
+- Results that already exist are skipped, so the script can be stopped and started again.
+- 10 runs were done per version, 40 runs in total.
+
+Analysis (analysis.py):
+
+- For every run it takes the mean http_req_duration for car and for bike, with the first 60 s removed as warmup.
+- This gives 10 means per version, and each jar is compared with the baseline using Welch's t-test (two-sided, alpha = 0.01).
+- Welch's t-test is used because it does not assume the two versions have the same variance.
+- The effect size is Cohen's d.
+- The output is in template2.txt.
+
+Results:
+
+Car:
+
+- Baseline: 1.88 ms
+- Jar 1: 7.83 ms (t = 96.1, Cohen's d = 43.0), a significant change
+- Jar 2: 1.90 ms (t = 0.36), no change
+- Jar 3: 1.89 ms (t = 0.06), no change
+
+Bike:
+
+- Baseline: 66.97 ms
+- Jar 1: 65.91 ms (t = -1.49), no change
+- Jar 2: 67.02 ms (t = 0.08), no change
+- Jar 3: 67.28 ms (t = 0.43), no change
+
+Final results:
+
+- Jar 1 contains a performance regression: car routes are about 4 times slower (p < 0.01, Cohen's d = 43.0).
+- No significant change was found in jars 2 and 3, for either car or bike.
+- Only car routes got slower in jar 1. Only the car profile uses Contraction Hierarchies, so the regression is most likely in the CH code. Artifact 3 uses Kieker to find out where.
+
+Machine: Apple M5, macOS 27.2.1, JDK 25.0.5.1, 4 GB heap.
+
+How to run (from the repo root, with no GraphHopper server running):
+
+- ./artifact2/run_all.sh 10
+- python3 artifact2/analysis.py (needs numpy and scipy)

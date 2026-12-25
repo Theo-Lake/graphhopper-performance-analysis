@@ -1,0 +1,982 @@
+===Instrumentation===
+Include=com.graphhopper.routing.Router;com.graphhopper.routing.ViaRouting;com.graphhopper.util.PathMerger;com.graphhopper.routing.CHPathCalculator;com.graphhopper.routing.DijkstraBidirectionCH;com.graphhopper.routing.AbstractBidirCHAlgo;com.graphhopper.routing.ch.NodeBasedCHBidirPathExtractor;com.graphhopper.routing.ch.ShortcutUnpacker
+Exclude=
+TracedMethods=65
+OverheadCar=0.6826
+OverheadBike=2.8956
+MethodWithRegression=private boolean com.graphhopper.routing.DijkstraBidirectionCH.entryIsStallable(com.graphhopper.routing.SPTEntry,com.carrotsearch.hppc.IntObjectMap,com.graphhopper.storage.RoutingCHEdgeExplorer,boolean)
+
+==Method 1 public com.graphhopper.GHResponse com.graphhopper.routing.Router.route(com.graphhopper.GHRequest)==
+Baseline:
+Mean=1987.7828
+StdDev=157.7266
+n=5
+versionWithRegression:
+Mean=8682.3564
+StdDev=261.5015
+n=5
+tCrit=3.5789
+test=Welch's t-test (two-sided)
+tValue=49.0183
+isChange=true
+effectSize=31.0019
+
+==Method 2 private void com.graphhopper.routing.Router.checkAnnouncedViaPoints(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.3011
+StdDev=0.0276
+n=5
+versionWithRegression:
+Mean=0.3171
+StdDev=0.0322
+n=5
+tCrit=3.3784
+test=Welch's t-test (two-sided)
+tValue=0.8450
+isChange=false
+effectSize=0.5344
+
+==Method 3 private void com.graphhopper.routing.Router.checkAtLeastOnePoint(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.2730
+StdDev=0.0196
+n=5
+versionWithRegression:
+Mean=0.2912
+StdDev=0.0354
+n=5
+tCrit=3.6482
+test=Welch's t-test (two-sided)
+tValue=0.9998
+isChange=false
+effectSize=0.6323
+
+==Method 4 private void com.graphhopper.routing.Router.checkCurbsides(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.3341
+StdDev=0.0071
+n=5
+versionWithRegression:
+Mean=0.3208
+StdDev=0.0241
+n=5
+tCrit=4.1730
+test=Welch's t-test (two-sided)
+tValue=-1.1805
+isChange=false
+effectSize=-0.7466
+
+==Method 5 private void com.graphhopper.routing.Router.checkCustomModel(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.2764
+StdDev=0.0248
+n=5
+versionWithRegression:
+Mean=0.3203
+StdDev=0.0384
+n=5
+tCrit=3.5288
+test=Welch's t-test (two-sided)
+tValue=2.1476
+isChange=false
+effectSize=1.3583
+
+==Method 6 private void com.graphhopper.routing.Router.checkHeadings(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.4639
+StdDev=0.0219
+n=5
+versionWithRegression:
+Mean=0.4748
+StdDev=0.0230
+n=5
+tCrit=3.3577
+test=Welch's t-test (two-sided)
+tValue=0.7666
+isChange=false
+effectSize=0.4849
+
+==Method 7 private void com.graphhopper.routing.Router.checkIfPointsAreInBoundsAndNotNull(java.util.List)==
+Baseline:
+Mean=0.6704
+StdDev=0.0220
+n=5
+versionWithRegression:
+Mean=0.6784
+StdDev=0.0110
+n=5
+tCrit=3.7386
+test=Welch's t-test (two-sided)
+tValue=0.7359
+isChange=false
+effectSize=0.4654
+
+==Method 8 private void com.graphhopper.routing.Router.checkNoBlockArea(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.3578
+StdDev=0.0167
+n=5
+versionWithRegression:
+Mean=0.3544
+StdDev=0.0113
+n=5
+tCrit=3.4938
+test=Welch's t-test (two-sided)
+tValue=-0.3855
+isChange=false
+effectSize=-0.2438
+
+==Method 9 private void com.graphhopper.routing.Router.checkNoLegacyParameters(com.graphhopper.GHRequest)==
+Baseline:
+Mean=1.0092
+StdDev=0.7994
+n=5
+versionWithRegression:
+Mean=0.7335
+StdDev=0.2286
+n=5
+tCrit=4.1930
+test=Welch's t-test (two-sided)
+tValue=-0.7414
+isChange=false
+effectSize=-0.4689
+
+==Method 10 private void com.graphhopper.routing.Router.checkPointHints(com.graphhopper.GHRequest)==
+Baseline:
+Mean=0.3407
+StdDev=0.0141
+n=5
+versionWithRegression:
+Mean=0.3348
+StdDev=0.0148
+n=5
+tCrit=3.3571
+test=Welch's t-test (two-sided)
+tValue=-0.6476
+isChange=false
+effectSize=-0.4096
+
+==Method 11 protected com.graphhopper.GHResponse com.graphhopper.routing.Router.routeVia(com.graphhopper.GHRequest,com.graphhopper.routing.Router$Solver)==
+Baseline:
+Mean=1962.9202
+StdDev=157.8858
+n=5
+versionWithRegression:
+Mean=8657.3326
+StdDev=261.6861
+n=5
+tCrit=3.5786
+test=Welch's t-test (two-sided)
+tValue=48.9786
+isChange=true
+effectSize=30.9768
+
+==Method 12 protected com.graphhopper.routing.Router$Solver com.graphhopper.routing.Router.createSolver(com.graphhopper.GHRequest)==
+Baseline:
+Mean=5.3951
+StdDev=0.0997
+n=5
+versionWithRegression:
+Mean=5.5122
+StdDev=0.1073
+n=5
+tCrit=3.3606
+test=Welch's t-test (two-sided)
+tValue=1.7870
+isChange=false
+effectSize=1.1302
+
+==Method 13 private static boolean com.graphhopper.routing.Router.getPassThrough(com.graphhopper.util.PMap)==
+Baseline:
+Mean=0.2327
+StdDev=0.0094
+n=5
+versionWithRegression:
+Mean=0.2269
+StdDev=0.0092
+n=5
+tCrit=3.3558
+test=Welch's t-test (two-sided)
+tValue=-0.9961
+isChange=false
+effectSize=-0.6300
+
+==Method 14 private com.graphhopper.ResponsePath com.graphhopper.routing.Router.concatenatePaths(com.graphhopper.GHRequest,com.graphhopper.routing.Router$Solver,com.graphhopper.routing.querygraph.QueryGraph,java.util.List,com.graphhopper.util.PointList)==
+Baseline:
+Mean=828.6580
+StdDev=74.4265
+n=5
+versionWithRegression:
+Mean=801.6667
+StdDev=134.0338
+n=5
+tCrit=3.6467
+test=Welch's t-test (two-sided)
+tValue=-0.3937
+isChange=false
+effectSize=-0.2490
+
+==Method 15 private com.graphhopper.util.PointList com.graphhopper.routing.Router.getWaypoints(java.util.List)==
+Baseline:
+Mean=0.5890
+StdDev=0.0426
+n=5
+versionWithRegression:
+Mean=0.7728
+StdDev=0.0376
+n=5
+tCrit=3.3703
+test=Welch's t-test (two-sided)
+tValue=7.2336
+isChange=true
+effectSize=4.5749
+
+==Method 16 private static boolean com.graphhopper.routing.Router.getDisableCH(com.graphhopper.util.PMap)==
+Baseline:
+Mean=0.8630
+StdDev=0.0335
+n=5
+versionWithRegression:
+Mean=0.8749
+StdDev=0.0306
+n=5
+tCrit=3.3633
+test=Welch's t-test (two-sided)
+tValue=0.5879
+isChange=false
+effectSize=0.3718
+
+==Method 17 private static java.lang.String com.graphhopper.routing.Router.getCurbsideStrictness(com.graphhopper.util.PMap)==
+Baseline:
+Mean=0.5757
+StdDev=0.0127
+n=5
+versionWithRegression:
+Mean=0.5982
+StdDev=0.0194
+n=5
+tCrit=3.5205
+test=Welch's t-test (two-sided)
+tValue=2.1697
+isChange=false
+effectSize=1.3722
+
+==Method 18 protected com.graphhopper.routing.Router$Solver com.graphhopper.routing.Router.createCHSolver(com.graphhopper.GHRequest,java.util.Map,com.graphhopper.routing.RouterConfig,com.graphhopper.routing.util.EncodingManager,java.util.Map)==
+Baseline:
+Mean=1.0358
+StdDev=0.0566
+n=5
+versionWithRegression:
+Mean=1.0522
+StdDev=0.0383
+n=5
+tCrit=3.4938
+test=Welch's t-test (two-sided)
+tValue=0.5349
+isChange=false
+effectSize=0.3383
+
+==Method 19 public static com.graphhopper.routing.ViaRouting$Result com.graphhopper.routing.ViaRouting.calcPaths(java.util.List,com.graphhopper.routing.querygraph.QueryGraph,java.util.List,com.graphhopper.routing.util.DirectedEdgeFilter,com.graphhopper.routing.PathCalculator,java.util.List,java.lang.String,java.util.List,boolean,com.graphhopper.routing.util.EncodingManager)==
+Baseline:
+Mean=1026.6800
+StdDev=164.2346
+n=5
+versionWithRegression:
+Mean=7704.9741
+StdDev=207.8811
+n=5
+tCrit=3.4083
+test=Welch's t-test (two-sided)
+tValue=56.3664
+isChange=true
+effectSize=35.6493
+
+==Method 20 public static java.util.List com.graphhopper.routing.ViaRouting.lookup(com.graphhopper.routing.ev.EncodedValueLookup,java.util.List,com.graphhopper.routing.util.EdgeFilter,com.graphhopper.storage.index.LocationIndex,java.util.List,java.util.List,com.graphhopper.routing.util.DirectedEdgeFilter,java.util.List)==
+Baseline:
+Mean=38.3401
+StdDev=0.6058
+n=5
+versionWithRegression:
+Mean=56.6992
+StdDev=40.2201
+n=5
+tCrit=4.6027
+test=Welch's t-test (two-sided)
+tValue=1.0206
+isChange=false
+effectSize=0.6455
+
+==Method 21 private com.graphhopper.util.PathMerger com.graphhopper.routing.Router.createPathMerger(com.graphhopper.GHRequest,com.graphhopper.routing.Router$Solver,com.graphhopper.storage.Graph)==
+Baseline:
+Mean=9.7405
+StdDev=0.1003
+n=5
+versionWithRegression:
+Mean=11.1483
+StdDev=0.0593
+n=5
+tCrit=3.5945
+test=Welch's t-test (two-sided)
+tValue=27.0033
+isChange=true
+effectSize=17.0784
+
+==Method 22 private static com.graphhopper.routing.EdgeRestrictions com.graphhopper.routing.ViaRouting.buildEdgeRestrictions(com.graphhopper.routing.querygraph.QueryGraph,com.graphhopper.storage.index.Snap,com.graphhopper.storage.index.Snap,double,double,int,boolean,java.lang.String,java.lang.String,com.graphhopper.routing.util.DirectedEdgeFilter)==
+Baseline:
+Mean=0.8878
+StdDev=0.0261
+n=5
+versionWithRegression:
+Mean=0.8547
+StdDev=0.0196
+n=5
+tCrit=3.4308
+test=Welch's t-test (two-sided)
+tValue=-2.2666
+isChange=false
+effectSize=-1.4335
+
+==Method 23 private static int com.graphhopper.routing.ViaRouting.ignoreThrowOrAcceptImpossibleCurbsides(java.util.List,int,int,java.lang.String)==
+Baseline:
+Mean=0.1142
+StdDev=0.0065
+n=5
+versionWithRegression:
+Mean=0.1095
+StdDev=0.0058
+n=5
+tCrit=3.3693
+test=Welch's t-test (two-sided)
+tValue=-1.1824
+isChange=false
+effectSize=-0.7478
+
+==Method 24 public com.graphhopper.ResponsePath com.graphhopper.util.PathMerger.doWork(com.graphhopper.util.PointList,java.util.List,com.graphhopper.routing.ev.EncodedValueLookup,com.graphhopper.util.Translation)==
+Baseline:
+Mean=816.5409
+StdDev=74.4926
+n=5
+versionWithRegression:
+Mean=787.6199
+StdDev=134.0394
+n=5
+tCrit=3.6460
+test=Welch's t-test (two-sided)
+tValue=-0.4217
+isChange=false
+effectSize=-0.2667
+
+==Method 25 public int com.graphhopper.routing.CHPathCalculator.getVisitedNodes()==
+Baseline:
+Mean=0.1749
+StdDev=0.0310
+n=5
+versionWithRegression:
+Mean=0.2228
+StdDev=0.0247
+n=5
+tCrit=3.4039
+test=Welch's t-test (two-sided)
+tValue=2.7042
+isChange=false
+effectSize=1.7103
+
+==Method 26 public java.lang.String com.graphhopper.routing.CHPathCalculator.getDebugString()==
+Baseline:
+Mean=0.1797
+StdDev=0.0351
+n=5
+versionWithRegression:
+Mean=0.2139
+StdDev=0.0134
+n=5
+tCrit=3.9779
+test=Welch's t-test (two-sided)
+tValue=2.0353
+isChange=false
+effectSize=1.2872
+
+==Method 27 public java.util.List com.graphhopper.routing.CHPathCalculator.calcPaths(int,int,com.graphhopper.routing.EdgeRestrictions)==
+Baseline:
+Mean=1016.5868
+StdDev=164.4048
+n=5
+versionWithRegression:
+Mean=7694.1337
+StdDev=207.6895
+n=5
+tCrit=3.4074
+test=Welch's t-test (two-sided)
+tValue=56.3696
+isChange=true
+effectSize=35.6513
+
+==Method 28 private com.graphhopper.routing.EdgeToEdgeRoutingAlgorithm com.graphhopper.routing.CHPathCalculator.createAlgo()==
+Baseline:
+Mean=24.8455
+StdDev=23.1264
+n=5
+versionWithRegression:
+Mean=14.8950
+StdDev=0.2817
+n=5
+tCrit=4.6032
+test=Welch's t-test (two-sided)
+tValue=-0.9620
+isChange=false
+effectSize=-0.6084
+
+==Method 29 private com.graphhopper.util.InstructionList com.graphhopper.util.PathMerger.updateInstructionsWithContext(com.graphhopper.util.InstructionList)==
+Baseline:
+Mean=0.1895
+StdDev=0.0204
+n=5
+versionWithRegression:
+Mean=0.2109
+StdDev=0.0228
+n=5
+tCrit=3.3674
+test=Welch's t-test (two-sided)
+tValue=1.5669
+isChange=false
+effectSize=0.9910
+
+==Method 30 private java.util.List com.graphhopper.routing.CHPathCalculator.calcPaths(int,int,com.graphhopper.routing.EdgeRestrictions,com.graphhopper.routing.EdgeToEdgeRoutingAlgorithm)==
+Baseline:
+Mean=989.4180
+StdDev=164.2815
+n=5
+versionWithRegression:
+Mean=7676.6874
+StdDev=207.5288
+n=5
+tCrit=3.4074
+test=Welch's t-test (two-sided)
+tValue=56.4949
+isChange=true
+effectSize=35.7305
+
+==Method 31 private void com.graphhopper.util.PathMerger.calcAscendDescend(com.graphhopper.ResponsePath,com.graphhopper.util.PointList)==
+Baseline:
+Mean=2.8415
+StdDev=0.1082
+n=5
+versionWithRegression:
+Mean=2.8314
+StdDev=0.0248
+n=5
+tCrit=4.3196
+test=Welch's t-test (two-sided)
+tValue=-0.2038
+isChange=false
+effectSize=-0.1289
+
+==Method 32 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setAnnouncedViaPoints(java.util.List)==
+Baseline:
+Mean=0.2251
+StdDev=0.0129
+n=5
+versionWithRegression:
+Mean=0.2543
+StdDev=0.0207
+n=5
+tCrit=3.5563
+test=Welch's t-test (two-sided)
+tValue=2.6818
+isChange=false
+effectSize=1.6961
+
+==Method 33 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setCalcPoints(boolean)==
+Baseline:
+Mean=0.1884
+StdDev=0.0164
+n=5
+versionWithRegression:
+Mean=0.2078
+StdDev=0.0067
+n=5
+tCrit=3.9141
+test=Welch's t-test (two-sided)
+tValue=2.4383
+isChange=false
+effectSize=1.5421
+
+==Method 34 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setEnableInstructions(boolean)==
+Baseline:
+Mean=0.1747
+StdDev=0.0101
+n=5
+versionWithRegression:
+Mean=0.1982
+StdDev=0.0172
+n=5
+tCrit=3.6048
+test=Welch's t-test (two-sided)
+tValue=2.6424
+isChange=false
+effectSize=1.6712
+
+==Method 35 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setIncludeRoundaboutExitInstruction(boolean)==
+Baseline:
+Mean=0.1791
+StdDev=0.0090
+n=5
+versionWithRegression:
+Mean=0.2253
+StdDev=0.0422
+n=5
+tCrit=4.3512
+test=Welch's t-test (two-sided)
+tValue=2.3903
+isChange=false
+effectSize=1.5118
+
+==Method 36 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setInstructionsBaseMode(com.graphhopper.routing.util.TransportationMode)==
+Baseline:
+Mean=0.2333
+StdDev=0.0176
+n=5
+versionWithRegression:
+Mean=0.2580
+StdDev=0.0186
+n=5
+tCrit=3.3584
+test=Welch's t-test (two-sided)
+tValue=2.1562
+isChange=false
+effectSize=1.3637
+
+==Method 37 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setPathDetailsBuilders(com.graphhopper.util.details.PathDetailsBuilderFactory,java.util.List)==
+Baseline:
+Mean=0.2287
+StdDev=0.0166
+n=5
+versionWithRegression:
+Mean=0.2657
+StdDev=0.0210
+n=5
+tCrit=3.4088
+test=Welch's t-test (two-sided)
+tValue=3.0852
+isChange=false
+effectSize=1.9513
+
+==Method 38 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setRamerDouglasPeucker(com.graphhopper.util.RamerDouglasPeucker)==
+Baseline:
+Mean=0.2037
+StdDev=0.0099
+n=5
+versionWithRegression:
+Mean=0.2874
+StdDev=0.1226
+n=5
+tCrit=4.5638
+test=Welch's t-test (two-sided)
+tValue=1.5224
+isChange=false
+effectSize=0.9628
+
+==Method 39 public com.graphhopper.util.PathMerger com.graphhopper.util.PathMerger.setSimplifyResponse(boolean)==
+Baseline:
+Mean=0.1922
+StdDev=0.0120
+n=5
+versionWithRegression:
+Mean=0.1975
+StdDev=0.0226
+n=5
+tCrit=3.6835
+test=Welch's t-test (two-sided)
+tValue=0.4669
+isChange=false
+effectSize=0.2953
+
+==Method 40 protected com.graphhopper.routing.Path com.graphhopper.routing.AbstractBidirCHAlgo.extractPath()==
+Baseline:
+Mean=351.5861
+StdDev=74.9191
+n=5
+versionWithRegression:
+Mean=356.5245
+StdDev=87.0251
+n=5
+tCrit=3.3771
+test=Welch's t-test (two-sided)
+tValue=0.0962
+isChange=false
+effectSize=0.0608
+
+==Method 41 protected void com.graphhopper.routing.AbstractBidirCHAlgo.initCollections(int)==
+Baseline:
+Mean=12.2690
+StdDev=22.9821
+n=5
+versionWithRegression:
+Mean=2.0004
+StdDev=0.0371
+n=5
+tCrit=4.6041
+test=Welch's t-test (two-sided)
+tValue=-0.9991
+isChange=false
+effectSize=-0.6319
+
+==Method 42 protected void com.graphhopper.routing.AbstractBidirCHAlgo.postInitFrom()==
+Baseline:
+Mean=11.8750
+StdDev=0.1259
+n=5
+versionWithRegression:
+Mean=13.4303
+StdDev=0.2016
+n=5
+tCrit=3.5517
+test=Welch's t-test (two-sided)
+tValue=14.6319
+isChange=true
+effectSize=9.2541
+
+==Method 43 protected void com.graphhopper.routing.AbstractBidirCHAlgo.postInitTo()==
+Baseline:
+Mean=3.9582
+StdDev=0.3427
+n=5
+versionWithRegression:
+Mean=5.0278
+StdDev=0.0659
+n=5
+tCrit=4.3950
+test=Welch's t-test (two-sided)
+tValue=6.8542
+isChange=true
+effectSize=4.3350
+
+==Method 44 public java.lang.String com.graphhopper.routing.DijkstraBidirectionCH.getName()==
+Baseline:
+Mean=0.2028
+StdDev=0.0408
+n=5
+versionWithRegression:
+Mean=0.2617
+StdDev=0.0141
+n=5
+tCrit=4.0542
+test=Welch's t-test (two-sided)
+tValue=3.0499
+isChange=false
+effectSize=1.9289
+
+==Method 45 public boolean com.graphhopper.routing.AbstractBidirCHAlgo.finished()==
+Baseline:
+Mean=0.0151
+StdDev=0.0001
+n=5
+versionWithRegression:
+Mean=0.0189
+StdDev=0.0005
+n=5
+tCrit=4.3544
+test=Welch's t-test (two-sided)
+tValue=15.6633
+isChange=true
+effectSize=9.9064
+
+==Method 46 boolean com.graphhopper.routing.AbstractBidirCHAlgo.fillEdgesFrom()==
+Baseline:
+Mean=2.4957
+StdDev=0.5628
+n=5
+versionWithRegression:
+Mean=30.7964
+StdDev=0.7384
+n=5
+tCrit=3.4250
+test=Welch's t-test (two-sided)
+tValue=68.1608
+isChange=true
+effectSize=43.1087
+
+==Method 47 boolean com.graphhopper.routing.AbstractBidirCHAlgo.fillEdgesTo()==
+Baseline:
+Mean=2.5862
+StdDev=0.8864
+n=5
+versionWithRegression:
+Mean=30.1178
+StdDev=1.5303
+n=5
+tCrit=3.6115
+test=Welch's t-test (two-sided)
+tValue=34.8111
+isChange=true
+effectSize=22.0165
+
+==Method 48 com.graphhopper.routing.BidirPathExtractor com.graphhopper.routing.AbstractBidirCHAlgo.createPathExtractor()==
+Baseline:
+Mean=5.9605
+StdDev=0.6035
+n=5
+versionWithRegression:
+Mean=7.5874
+StdDev=0.2187
+n=5
+tCrit=4.0186
+test=Welch's t-test (two-sided)
+tValue=5.6671
+isChange=true
+effectSize=3.5842
+
+==Method 49 protected void com.graphhopper.routing.AbstractBidirCHAlgo.fillEdgesFromUsingFilter(com.graphhopper.storage.CHEdgeFilter)==
+Baseline:
+Mean=11.0707
+StdDev=0.1256
+n=5
+versionWithRegression:
+Mean=12.6357
+StdDev=0.1844
+n=5
+tCrit=3.4903
+test=Welch's t-test (two-sided)
+tValue=15.6853
+isChange=true
+effectSize=9.9203
+
+==Method 50 protected void com.graphhopper.routing.AbstractBidirCHAlgo.fillEdgesToUsingFilter(com.graphhopper.storage.CHEdgeFilter)==
+Baseline:
+Mean=3.2434
+StdDev=0.0698
+n=5
+versionWithRegression:
+Mean=4.4535
+StdDev=0.0605
+n=5
+tCrit=3.3750
+test=Welch's t-test (two-sided)
+tValue=29.3031
+isChange=true
+effectSize=18.5329
+
+==Method 51 public void com.graphhopper.routing.ch.NodeBasedCHBidirPathExtractor.onEdge(int,int,boolean,int)==
+Baseline:
+Mean=17.4321
+StdDev=3.2233
+n=5
+versionWithRegression:
+Mean=17.9432
+StdDev=4.5171
+n=5
+tCrit=3.4611
+test=Welch's t-test (two-sided)
+tValue=0.2060
+isChange=false
+effectSize=0.1303
+
+==Method 52 protected boolean com.graphhopper.routing.DijkstraBidirectionCH.fromEntryCanBeSkipped()==
+Baseline:
+Mean=0.8126
+StdDev=0.3472
+n=5
+versionWithRegression:
+Mean=16.4629
+StdDev=0.8935
+n=5
+tCrit=3.9605
+test=Welch's t-test (two-sided)
+tValue=36.5075
+isChange=true
+effectSize=23.0894
+
+==Method 53 protected boolean com.graphhopper.routing.DijkstraBidirectionCH.toEntryCanBeSkipped()==
+Baseline:
+Mean=0.7713
+StdDev=0.2917
+n=5
+versionWithRegression:
+Mean=15.7226
+StdDev=1.4660
+n=5
+tCrit=4.3818
+test=Welch's t-test (two-sided)
+tValue=22.3663
+isChange=true
+effectSize=14.1457
+
+==Method 54 private void com.graphhopper.routing.AbstractBidirCHAlgo.fillEdges(com.graphhopper.routing.SPTEntry,java.util.PriorityQueue,com.carrotsearch.hppc.IntObjectMap,com.graphhopper.storage.RoutingCHEdgeExplorer,boolean)==
+Baseline:
+Mean=2.4529
+StdDev=0.6655
+n=5
+versionWithRegression:
+Mean=21.7131
+StdDev=0.5709
+n=5
+tCrit=3.3781
+test=Welch's t-test (two-sided)
+tValue=49.1191
+isChange=true
+effectSize=31.0656
+
+==Method 55 private com.graphhopper.routing.ch.ShortcutUnpacker com.graphhopper.routing.ch.NodeBasedCHBidirPathExtractor.createShortcutUnpacker()==
+Baseline:
+Mean=1.2507
+StdDev=0.1868
+n=5
+versionWithRegression:
+Mean=1.1139
+StdDev=0.0577
+n=5
+tCrit=4.1405
+test=Welch's t-test (two-sided)
+tValue=-1.5648
+isChange=false
+effectSize=-0.9896
+
+==Method 56 public void com.graphhopper.routing.ch.ShortcutUnpacker.visitOriginalEdgesBwd(int,int,boolean,int)==
+Baseline:
+Mean=17.3436
+StdDev=4.7819
+n=5
+versionWithRegression:
+Mean=19.2305
+StdDev=8.6948
+n=5
+tCrit=3.6549
+test=Welch's t-test (two-sided)
+tValue=0.4252
+isChange=false
+effectSize=0.2689
+
+==Method 57 public void com.graphhopper.routing.ch.ShortcutUnpacker.visitOriginalEdgesFwd(int,int,boolean,int)==
+Baseline:
+Mean=16.0198
+StdDev=4.8036
+n=5
+versionWithRegression:
+Mean=16.0932
+StdDev=5.1532
+n=5
+tCrit=3.3602
+test=Welch's t-test (two-sided)
+tValue=0.0233
+isChange=false
+effectSize=0.0147
+
+==Method 58 protected boolean com.graphhopper.routing.AbstractBidirCHAlgo.accept(com.graphhopper.storage.RoutingCHEdgeIteratorState,com.graphhopper.routing.SPTEntry,boolean)==
+Baseline:
+Mean=0.0276
+StdDev=0.0004
+n=5
+versionWithRegression:
+Mean=0.0323
+StdDev=0.0177
+n=5
+tCrit=4.6012
+test=Welch's t-test (two-sided)
+tValue=0.5948
+isChange=false
+effectSize=0.3762
+
+==Method 59 protected double com.graphhopper.routing.AbstractBidirCHAlgo.calcWeight(com.graphhopper.storage.RoutingCHEdgeIteratorState,com.graphhopper.routing.SPTEntry,boolean)==
+Baseline:
+Mean=0.0825
+StdDev=0.0349
+n=5
+versionWithRegression:
+Mean=0.1176
+StdDev=0.0284
+n=5
+tCrit=3.3963
+test=Welch's t-test (two-sided)
+tValue=1.7471
+isChange=false
+effectSize=1.1050
+
+==Method 60 private boolean com.graphhopper.routing.DijkstraBidirectionCH.entryIsStallable(com.graphhopper.routing.SPTEntry,com.carrotsearch.hppc.IntObjectMap,com.graphhopper.storage.RoutingCHEdgeExplorer,boolean)==
+Baseline:
+Mean=0.6583
+StdDev=0.1445
+n=5
+versionWithRegression:
+Mean=15.9375
+StdDev=0.7728
+n=5
+tCrit=4.4052
+test=Welch's t-test (two-sided)
+tValue=43.4564
+isChange=true
+effectSize=27.4842
+
+==Method 61 private void com.graphhopper.routing.ch.ShortcutUnpacker.doVisitOriginalEdges(int,int,boolean,boolean,int)==
+Baseline:
+Mean=16.6174
+StdDev=2.4547
+n=5
+versionWithRegression:
+Mean=17.6564
+StdDev=4.5171
+n=5
+tCrit=3.6652
+test=Welch's t-test (two-sided)
+tValue=0.4519
+isChange=false
+effectSize=0.2858
+
+==Method 62 protected double com.graphhopper.routing.AbstractBidirCHAlgo.calcWeight(com.graphhopper.storage.RoutingCHEdgeIteratorState,boolean,int)==
+Baseline:
+Mean=0.0134
+StdDev=0.0006
+n=5
+versionWithRegression:
+Mean=0.0115
+StdDev=0.0008
+n=5
+tCrit=3.4260
+test=Welch's t-test (two-sided)
+tValue=-4.4360
+isChange=true
+effectSize=-2.8056
+
+==Method 63 private void com.graphhopper.routing.ch.ShortcutUnpacker.expandSkippedEdgesNodeBased(int,int,int,int,boolean)==
+Baseline:
+Mean=3.0212
+StdDev=0.3767
+n=5
+versionWithRegression:
+Mean=3.4213
+StdDev=0.9024
+n=5
+tCrit=3.8986
+test=Welch's t-test (two-sided)
+tValue=0.9150
+isChange=false
+effectSize=0.5787
+
+==Method 64 private void com.graphhopper.routing.ch.ShortcutUnpacker.expandEdge(com.graphhopper.storage.RoutingCHEdgeIteratorState,boolean,int)==
+Baseline:
+Mean=1.5557
+StdDev=0.1864
+n=5
+versionWithRegression:
+Mean=1.7384
+StdDev=0.4445
+n=5
+tCrit=3.8950
+test=Welch's t-test (two-sided)
+tValue=0.8476
+isChange=false
+effectSize=0.5361
+
+==Method 65 private com.graphhopper.storage.RoutingCHEdgeIteratorState com.graphhopper.routing.ch.ShortcutUnpacker.getEdge(int,int)==
+Baseline:
+Mean=0.0489
+StdDev=0.0013
+n=5
+versionWithRegression:
+Mean=0.0564
+StdDev=0.0127
+n=5
+tCrit=4.5445
+test=Welch's t-test (two-sided)
+tValue=1.3267
+isChange=false
+effectSize=0.8391

@@ -1,0 +1,63 @@
+Artifact 3 builds on Artifact2 to find out which methods inside GraphHopper caused jar 1 car routes to be slower.
+
+This is what kieker is used for. Kieker is loaded before GraphHopper starts, 
+and wraps around the methods in the chosen classes, adding to them a timer. Kieker then writes one line to a .dat file for every time one of those methods run, to measure how long each method took to be called.
+
+Since kieker uses instrumentation, each timer adds a small overhead, which causes the server to become slower because of said observations/measurments. 
+
+Thats why only 4 experiments were chosen:
+
+- Exp1: Router
+  - Experiments on the whole request.
+  
+- Exp2: Main steps + viaRouting and PathMerger
+  - It splits the request into finding the points, calculating the path and building the resposne.
+  
+- Exp3: CH Seach + CHPathCalculator and DijkstraBidirectionCH AbstractBidirCHAlgo, AbstractBidirAlgo. 
+  - Only the Car route uses Contraction Hierarchies, and only the Car route got slower, so the overhead regression is likely here.
+  
+- Exp4: Path unpacking + NodeBasedCHBidirPathExtractor, ShortcutUnpacker
+  - Turns the CH result into the real road path. This is also car only, it is the most expensive request as it is called many times.
+
+Results:
+
+- exp1 and exp2 are basically free, and the speed is the same as without Kieker
+
+- exp3 and exp4 made the server unusable, the car route became about 16× slower, bike about 40× slower, and only around 22 iterations ran in 5 minutes instead of about 900.
+  
+Almost all of the overhead was in AbstractBidirAlgo, with methods like updateBestPath and isTimeoutExceeded.
+
+The CH-specific classes were cheap by comparison. All 23 car requests together produced only about 82,000 AbstractBidirCHAlgo.calcWeight calls.
+
+Also apparently AbstractBidirAlgo is shared with bike, so it polluted the experiment. 
+
+Thus a new experiment (Exp5) was run without AbstractBidirAlgo
+
+Exp5 result:
+
+- Bike is back to normal (69.9 ms vs 67.0 ms without Kieker)
+- Car got a bit slower (2.56 ms vs 1.88 ms), because the CH search is now traced. That is small next to the regression in jar 1 (+5.9 ms), so it does not hide it.
+- 877 iterations in 5 minutes, about 2 GB of logs.
+
+The load test was run 5 times on the baseline and 5 times on jar 1, with exp5 tracing
+
+For every traced method, analysis.py takes the mean time per call in each run (first 60s removed as warmup) and compares baseline and jar 1 with Welch's t-test.
+
+Final results:
+
+- Car routes are still about 3.4x slower in jar 1, bike routes are unchanged.
+- Many car methods are slower, but most only because they call a slower method.
+- The deepest method that got significantly slower is DijkstraBidirectionCH.entryIsStallable went from 0.66 micros to 15.9 micros per call (t = 43.5)m which is much slower.
+- calcWeight, which it calls, did not get slower, so the extra time is inside entryIsStallable or in untraced code it calls.
+
+Limitation: AbstractBidirCHAlgo.fillEdges also got slower even though it doesn't call entryIsStallable. Both loop over edges using storage code that was not traced, so the real cause could be there.
+
+Root cause:
+
+To check this, the classes in jar 1 were compared with the baseline. Only one class was different, com.graphhopper.storage.RoutingCHEdgeIteratorImpl, which was not traced.Its next() method now wastes about 1.5 micros every time it is called, and the CH search calls it for every edge it looks at.
+
+So the cause is RoutingCHEdgeIteratorImpl.next(). Kieker found the closest traced methods (entryIsStallable, fillEdges), because the class containing the regression was not traced.
+
+
+
+

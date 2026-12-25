@@ -1,11 +1,11 @@
 ===Metadata===
 CPU= M5 Apple Silicon
-OS= MacOS
+OS= MacOS 27.2.1 
 JDK= 25.0.5.1 
 Heap= 4GB
 ===StressTest===
 StepSize= 2 it/s
-StageDuration= 25s (5 s ramp + 20 s hold)
+StageDuration= 25s (5s ramp + 20 s hold)
 # one line per load level: L<k>=offered it/s;achieved it/s;achieved req/s;mean ms;p95 ms;error rate
 L1=2;1.95;6.00;108;442;0.000
 L2=4;4.10;12.15;111;501;0.000
@@ -61,4 +61,4 @@ L50=100;0.75;4.20;59997;60000;1.000
 LastStableLevel=L5
 BreakingPoint=L6
 MaxThroughput=30.1
-Criterion=achieved, error rate was low < 1%
+Criterion=achieved it/s >= 95% of offered and error rate < 1%

@@ -12,6 +12,10 @@ __pycache__/
 *.pyc
 .venv/
 REAMDE
+.DS_Store
 
-# Personal notes
-artifact1/README
+# Raw results and traces (too large for GitHub)
+artifact2/*.jar
+artifact2/results/
+artifact3/kieker/
+artifact3/results/

@@ -1,0 +1,39 @@
+===Instrumentation A===
+Include=com.graphhopper.routing.Router
+Exclude=
+AverageResponseTimeCar=1.7418
+StandardDeviationCar=2.2599
+AverageResponseTimeBike=62.5290
+StandardDeviationBike=31.5232
+
+===Instrumentation B===
+Include=com.graphhopper.routing.Router;com.graphhopper.routing.ViaRouting;com.graphhopper.util.PathMerger
+Exclude=
+AverageResponseTimeCar=1.8447
+StandardDeviationCar=3.0865
+AverageResponseTimeBike=63.9934
+StandardDeviationBike=32.5596
+
+===Instrumentation C===
+Include=com.graphhopper.routing.Router;com.graphhopper.routing.ViaRouting;com.graphhopper.util.PathMerger;com.graphhopper.routing.CHPathCalculator;com.graphhopper.routing.DijkstraBidirectionCH;com.graphhopper.routing.AbstractBidirCHAlgo;com.graphhopper.routing.AbstractBidirAlgo
+Exclude=
+AverageResponseTimeCar=29.7758
+StandardDeviationCar=6.7508
+AverageResponseTimeBike=2457.4586
+StandardDeviationBike=1089.7235
+
+===Instrumentation D===
+Include=com.graphhopper.routing.Router;com.graphhopper.routing.ViaRouting;com.graphhopper.util.PathMerger;com.graphhopper.routing.CHPathCalculator;com.graphhopper.routing.DijkstraBidirectionCH;com.graphhopper.routing.AbstractBidirCHAlgo;com.graphhopper.routing.AbstractBidirAlgo;com.graphhopper.routing.ch.NodeBasedCHBidirPathExtractor;com.graphhopper.routing.ch.ShortcutUnpacker
+Exclude=
+AverageResponseTimeCar=43.9567
+StandardDeviationCar=8.0792
+AverageResponseTimeBike=2402.4883
+StandardDeviationBike=986.7052
+
+===Instrumentation E===
+Include=com.graphhopper.routing.Router;com.graphhopper.routing.ViaRouting;com.graphhopper.util.PathMerger;com.graphhopper.routing.CHPathCalculator;com.graphhopper.routing.DijkstraBidirectionCH;com.graphhopper.routing.AbstractBidirCHAlgo;com.graphhopper.routing.ch.NodeBasedCHBidirPathExtractor;com.graphhopper.routing.ch.ShortcutUnpacker
+Exclude=
+AverageResponseTimeCar=2.5649
+StandardDeviationCar=4.5633
+AverageResponseTimeBike=69.8638
+StandardDeviationBike=34.8739
